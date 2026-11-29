@@ -23,7 +23,7 @@ EMBED_MODEL = role("embed") or "BAAI/bge-small-en-v1.5"
 
 CHAT_OPTIONS = ("num_ctx", "temperature", "num_predict", "seed")
 
-_THINKING_PATTERNS = ("qwen3", "deepseek-r1", "qwq", "nemotron", "muse-glimmer")
+_THINKING_PATTERNS = ("qwen3", "deepseek-r1", "qwq", "nemotron", "muse-glimmer", "gemma-4", "gemma4")
 
 
 class VLLMError(RuntimeError):

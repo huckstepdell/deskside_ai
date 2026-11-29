@@ -16,6 +16,26 @@
         "modelOptions": { "temperature": 0.2 }
       },
       {
+        "id": "blackwell4000/gemma-4-26B-A4B-it",
+        "name": "Chat - Blackwell 4K Gemma 4 26B-A4B (MoE · 64K)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "rtx4070/gemma-4-26B-A4B-it",
+        "name": "Chat - RTX 4070 Gemma 4 26B-A4B (MoE · 32K)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 28672,
+        "maxOutputTokens": 4096,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
         "id": "blackwell4000/nvidia/Qwen3-8B-NVFP4",
         "name": "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 64K)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",

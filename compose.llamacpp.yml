@@ -1,0 +1,85 @@
+# Compute node (llama.cpp): OpenAI-compatible server on port 8000 (linux/amd64 CUDA).
+# Designed for discrete GPUs (Blackwell 4000, RTX 4070) running large MoE models
+# with attention + KV cache in VRAM and MoE experts offloaded to system RAM (--cpu-moe).
+# Run compose.agent.yml alongside it for telemetry (:9101).
+#   docker compose -f compose.llamacpp.yml --env-file env/blackwell4000-llamacpp.env up -d
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    restart: unless-stopped
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      LLAMA_CACHE: /root/.cache/llama.cpp
+      LLAMA_HF_REPO: ${LLAMA_HF_REPO:-ggml-org/gemma-4-26B-A4B-it-GGUF}
+      LLAMA_ALIAS: ${LLAMA_ALIAS:-gemma-4-26B-A4B-it}
+      LLAMA_CTX: ${LLAMA_CTX:-65536}
+      LLAMA_NGL: ${LLAMA_NGL:-99}
+      LLAMA_KV_TYPE: ${LLAMA_KV_TYPE:-q8_0}
+      LLAMA_EXTRA_ARGS: ${LLAMA_EXTRA_ARGS:---cpu-moe --jinja --reasoning-format deepseek}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        exec /app/llama-server \
+          --host 0.0.0.0 \
+          --port 8000 \
+          -hf "$$LLAMA_HF_REPO" \
+          --alias "$$LLAMA_ALIAS" \
+          -c "$$LLAMA_CTX" \
+          -ngl "$$LLAMA_NGL" \
+          -fa on \
+          -ctk "$$LLAMA_KV_TYPE" \
+          -ctv "$$LLAMA_KV_TYPE" \
+          $$LLAMA_EXTRA_ARGS
+    ports:
+      - "${BIND_IP:-0.0.0.0}:8000:8000"
+    volumes:
+      - llamacpp-cache:/root/.cache
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # Optional dedicated FIM/autocomplete server on port 8002 (--profile fim).
+  fim:
+    profiles: ["fim"]
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    restart: unless-stopped
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      LLAMA_CACHE: /root/.cache/llama.cpp
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - -hf
+      - ${FIM_HF_REPO:-ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF}
+      - --alias
+      - ${FIM_ALIAS:-Qwen/Qwen2.5-Coder-1.5B}
+      - -c
+      - "4096"
+      - -ngl
+      - "99"
+    ports:
+      - "${BIND_IP:-0.0.0.0}:8002:8000"
+    volumes:
+      - llamacpp-fim-cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  llamacpp-cache:
+  llamacpp-fim-cache:

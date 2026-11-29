@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and (re)deploy the compute node (compose.node.yml: vLLM + metrics agent)
+# Build and (re)deploy the vLLM compute node (compose.vllm.yml)
 # on any GPU machine, without Dockhand/Hawser. Run on that machine:
 #   scripts/deploy-compute.sh <profile>      # gb10 | rtx4070 | blackwell4000
 #
@@ -12,7 +12,7 @@
 #   NO_CACHE=1     rebuild without cache
 #   PULL_GIT=1     git pull --ff-only before building
 set -euo pipefail
-COMPOSE_FILE=compose.node.yml
+COMPOSE_FILE=compose.vllm.yml
 source "$(dirname "$0")/_deploy-common.sh"
 
 export DEMO_PROFILE="${1:-${DEMO_PROFILE:-}}"

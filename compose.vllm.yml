@@ -1,5 +1,12 @@
+# Dockhand: deploy from Git with this file, set the variables in the stack environment.
+# Compute node (vLLM): OpenAI-compatible inference server on port 8000.
+# Run compose.agent.yml alongside it for telemetry (:9101).
+#   DEMO_PROFILE=gb10 docker compose -f compose.vllm.yml up -d --build
+# Optional dedicated containers (enable on nodes with enough VRAM):
+#   docker compose -f compose.vllm.yml --profile embed up -d
+#   docker compose -f compose.vllm.yml --profile fim up -d
 services:
-  node:
+  vllm:
     build:
       context: .
     image: ai-demo-compute:latest

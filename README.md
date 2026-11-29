@@ -17,8 +17,9 @@ Set `INSTALL_RUNBOOKS=1` to include NVIDIA's DGX Spark playbooks in the image.
 
 ## Deploy
 
-One image (based on `vllm/vllm-openai:latest`) runs in two roles: a compute node (`compose.node.yml`,
-vLLM plus a metrics agent) and a dashboard (`compose.ui.yml`). Pick the profile that matches
+One image (based on `vllm/vllm-openai:latest`) runs as a vLLM compute node (`compose.vllm.yml`)
+or dashboard (`compose.ui.yml`), paired with `compose.agent.yml` for telemetry (`:9101`). Discrete
+x86 GPUs can also run `compose.llamacpp.yml` for MoE models split across VRAM and system RAM. Pick the profile that matches
 each compute machine — it sets the model roles and vLLM engine settings:
 
 | Machine | Profile |
@@ -39,17 +40,21 @@ GB10 run `PULL_GIT=1 scripts/deploy-compute.sh <profile>`.
 
 ### Split deployment: compute nodes + one dashboard
 
-With Dockhand: add each machine's stack from this Git repo (`compose.node.yml` on GPU boxes,
-`compose.ui.yml` for the dashboard), enable build at deploy, and set the variables below in the
+With Dockhand: add each machine's stack from this Git repo (`compose.vllm.yml` or `compose.llamacpp.yml`
+plus `compose.agent.yml` on GPU boxes, `compose.ui.yml` for the dashboard), enable build at deploy, and set the variables below in the
 stack environment. Redeploying pulls the latest commit and rebuilds.
 
-Run `compose.node.yml` on each GPU machine (vLLM plus a small metrics agent, no UI) and
+Run `compose.vllm.yml` (or `compose.llamacpp.yml`) + `compose.agent.yml` on each GPU machine and
 `compose.ui.yml` anywhere on the tailnet (no GPU needed):
 
 ```bash
-# on each GPU machine (BIND_IP optionally pins ports to the tailnet IP)
-DEMO_PROFILE=blackwell4000 DEVICE_NAME="Blackwell 4000" docker compose -f compose.node.yml up -d --build
-# on the dashboard machine
+# on each GPU machine — vLLM option:
+DEMO_PROFILE=blackwell4000 docker compose -f compose.vllm.yml up -d --build
+# OR llama.cpp MoE option (attention + KV in VRAM, MoE experts in RAM):
+docker compose -f compose.llamacpp.yml --env-file env/blackwell4000-llamacpp.env up -d
+# standalone metrics agent (:9101) on each compute machine:
+DEVICE_NAME="Blackwell 4000" docker compose -f compose.agent.yml up -d --build
+# on the dashboard machine:
 VLLM_URL=http://pro-max-plus:8000 TELEMETRY_URL=http://pro-max-plus:9101 docker compose -f compose.ui.yml up -d --build
 ```
 
@@ -60,8 +65,8 @@ VLLM_URL=http://pro-max-plus:8000 TELEMETRY_URL=http://pro-max-plus:9101 docker 
 - Each profile sets vLLM's memory and serving flags (`VLLM_MODEL`, `VLLM_MAX_MODEL_LEN`,
   `VLLM_GPU_MEMORY_UTILIZATION`, `VLLM_KV_CACHE_DTYPE`, `VLLM_QUANTIZATION`) under `env` in
   `profiles/<name>.json`. Set any of them on the container to override.
-- Optional dedicated `embed` (port 8001) and `fim` (port 8002) vLLM services are available in
-  `compose.node.yml` via `--profile embed` and `--profile fim`. Point the dashboard at the
+- Optional dedicated `embed` (port 8001) and `fim` (port 8002) services are available in
+  `compose.vllm.yml` / `compose.llamacpp.yml` via `--profile embed` and `--profile fim`. Point the dashboard at the
   embeddings container with `VLLM_EMBED_URL=http://<host>:8001`.
 - Extra nodes go in the `DEMO_HOSTS` variable (JSON) with `url` plus optional `telemetry_url`, for
   side-by-side comparison; wattage then comes from each node's agent instead of ssh.
@@ -152,7 +157,7 @@ against cloud API rates, climbing live and persisting across sessions.
 
 | Symptom | Fix |
 |---|---|
-| Red "AI engine" light | Check the compute node's container is running (`docker compose -f compose.node.yml ps`) and that `VLLM_URL` is reachable from the dashboard container |
+| Red "AI engine" light | Check the compute node's container is running (`docker compose -f compose.vllm.yml ps` or `compose.llamacpp.yml`) and that `VLLM_URL` is reachable from the dashboard container |
 | First reply slow, "Loading the model into memory…" | Normal cold load — pre-warm via the Model dock |
 | "Can't reach the demo server" | Check the dashboard container is running; restart the stack in Dockhand |
 | Companion box offline in Model Comparison | Check its vLLM server is running and reachable, and that its entry in `DEMO_HOSTS` is correct |

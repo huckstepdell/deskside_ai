@@ -12,6 +12,7 @@
 		"blackwell4000": {
 			"baseurl": "http://pro-max-plus:8000",
 			"models": [
+				"gemma-4-26B-A4B-it",
 				"nvidia/Qwen3-8B-NVFP4",
 				"nvidia/Qwen3-8B-NVFP4-24k",
 			],
@@ -39,6 +40,7 @@
 		"rtx4070": {
 			"baseurl": "http://aipc:8000",
 			"models": [
+				"gemma-4-26B-A4B-it",
 				"Qwen/Qwen3-8B-AWQ",
 			],
 			"authorization": "bearer",
@@ -98,23 +100,37 @@
 			"max_output_tokens":     8192,
 		},
 		{
+			"model":                 "blackwell4000/gemma-4-26B-A4B-it",
+			"display_name":          "Chat - Blackwell 4K Gemma 4 26B-A4B (MoE · 64K)",
+			"priority":              99,
+			"context_window_tokens": 65536,
+			"max_output_tokens":     8192,
+		},
+		{
+			"model":                 "rtx4070/gemma-4-26B-A4B-it",
+			"display_name":          "Chat - RTX 4070 Gemma 4 26B-A4B (MoE · 32K)",
+			"priority":              98,
+			"context_window_tokens": 32768,
+			"max_output_tokens":     4096,
+		},
+		{
 			"model":                 "blackwell4000/nvidia/Qwen3-8B-NVFP4",
 			"display_name":          "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 64K)",
-			"priority":              99,
+			"priority":              96,
 			"context_window_tokens": 65536,
 			"max_output_tokens":     8192,
 		},
 		{
 			"model":                 "rtx4070/Qwen/Qwen3-8B-AWQ",
 			"display_name":          "Code - RTX 4070 Qwen 3 8B (AWQ · 24K)",
-			"priority":              98,
+			"priority":              94,
 			"context_window_tokens": 24576,
 			"max_output_tokens":     4096,
 		},
 		{
 			"model":                 "blackwell4000/nvidia/Qwen3-8B-NVFP4-24k",
 			"display_name":          "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 24K Demo)",
-			"priority":              97,
+			"priority":              93,
 			"context_window_tokens": 24576,
 			"max_output_tokens":     4096,
 		},

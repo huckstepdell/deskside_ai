@@ -1,6 +1,18 @@
 {
   "_comment": "Curated model metadata and install tiers. This is the editorial layer only — any model served by vLLM appears in the dashboard automatically; entries here add friendly labels, traits, and role/tier membership. Update via scripts/certify (Box Bench + batch sample) rather than vibes.",
   "catalog": {
+    "gemma-4-26B-A4B-it": {
+      "label": "Gemma 4 · 26B-A4B (MoE)",
+      "blurb": "Google's 26B MoE (3.8B active, vision + reasoning) via llama.cpp — attention in VRAM, experts in RAM",
+      "traits": "MoE 26B · 3.8B active · vision · reasoning · tools",
+      "size_gb": 15
+    },
+    "Qwen3-30B-A3B": {
+      "label": "Qwen 3 · 30B-A3B (MoE)",
+      "blurb": "30B sparse MoE (3B active) via llama.cpp — attention in VRAM, experts in RAM",
+      "traits": "MoE 30B · 3B active · GGUF · reasoning · tools",
+      "size_gb": 18
+    },
     "nvidia/Muse-Glimmer-30B-NVFP4": {
       "label": "Muse Glimmer · 30B (NVFP4)",
       "blurb": "Multimodal reasoning model in native Blackwell NVFP4 for autonomous agents and tool calling",
