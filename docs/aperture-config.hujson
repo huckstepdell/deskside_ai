@@ -11,64 +11,74 @@
 		},
 		"blackwell4000": {
 			"baseurl": "http://pro-max-plus:8000",
-			"models": [
-				"gemma-4-26B-A4B-it",
-				"Qwen3-30B-A3B",
-				"gemma-4-12B-it",
-				"Qwen3-8B",
-			],
-			"authorization": "bearer",
 			"compatibility": {
 				"openai_chat": true,
 			},
-			"name":      "Blackwell 4000",
-			"apikey":    "",
-			"auth_mode": "none",
+			"name":       "Blackwell 4000",
+			"auth_mode":  "none",
+			"cost_basis": "google",
+			"model_cost_map": [
+				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+			],
+			"discovery": {
+				"mode": "all",
+			},
+			"authorization": "bearer",
 		},
 		"ultra7-npu": {
 			"baseurl": "http://pro-max-plus:8001",
-			"models": [
-				"FluidInference/qwen3-4b-int4-ov-npu",
-			],
-			"authorization": "bearer",
 			"compatibility": {
 				"openai_chat": true,
 			},
-			"name":      "Ultra 7 265HX (NPU)",
-			"apikey":    "",
-			"auth_mode": "none",
+			"name":       "Ultra 7 265HX (NPU)",
+			"auth_mode":  "none",
+			"cost_basis": "google",
+			"model_cost_map": [
+				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+			],
+			"discovery": {
+				"mode": "all",
+			},
+			"authorization": "bearer",
 		},
 		"rtx4070": {
 			"baseurl": "http://aipc:8000",
-			"models": [
-				"gemma-4-26B-A4B-it",
-				"Qwen3-30B-A3B",
-				"Qwen3-8B",
-				"gemma-4-E4B-it",
-			],
-			"authorization": "bearer",
 			"compatibility": {
 				"openai_chat": true,
 			},
-			"name":      "RTX 4070",
-			"apikey":    "",
-			"auth_mode": "none",
+			"name":       "RTX 4070",
+			"auth_mode":  "none",
+			"cost_basis": "google",
+			"model_cost_map": [
+				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+			],
+			"discovery": {
+				"mode": "all",
+			},
+			"authorization": "bearer",
 		},
 		"gb10": {
 			"baseurl": "http://100.94.55.35:8000",
-			"models": [
-				"nvidia/Muse-Glimmer-30B-NVFP4",
-			],
-			"authorization": "bearer",
 			"compatibility": {
 				"openai_chat": true,
 			},
-			"apikey":    "",
-			"auth_mode": "none",
-			"name":      "GB10",
+			"name":       "GB10",
+			"auth_mode":  "none",
+			"cost_basis": "google",
+			"model_cost_map": [
+				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+			],
+			"discovery": {
+				"mode": "all",
+			},
+			"authorization": "bearer",
 		},
 		"gemini": {
-			"baseurl": "https://generativelanguage.googleapis.com",
+			"baseurl":    "https://generativelanguage.googleapis.com",
 			"cost_basis": "google",
 			"models": [
 				"gemini-2.5-flash",
