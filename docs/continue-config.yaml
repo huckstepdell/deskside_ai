@@ -2,8 +2,7 @@ name: Dell Main Models
 version: 0.0.2
 schema: v1
 
-# contextLength is bounded by each vLLM node's VLLM_MAX_MODEL_LEN (GB10 64K, Blackwell 64K, 4070 24K);
-# maxTokens is kept well under it so the prompt still has room.
+# All GPU models across GB10, Blackwell 4000, and RTX 4070 are standardized at 64K context (65536).
 models:
   # Default chat models via Aperture. The first entry is Continue's default.
   - name: Chat - GB10 Muse Glimmer 30B (NVFP4)
@@ -22,7 +21,8 @@ models:
       temperature: 0.2
       maxTokens: 8192
 
-  - name: Chat - Blackwell 4K Gemma 4 26B-A4B (MoE · 64K)
+  # ---- MoE models (attention + KV in VRAM, experts in RAM) ----
+  - name: Chat - Blackwell 4K Gemma 4 26B-A4B (MoE)
     provider: openai
     model: blackwell4000/gemma-4-26B-A4B-it
     apiBase: https://aperture.turtle-squeaker.ts.net/v1
@@ -38,25 +38,9 @@ models:
       temperature: 0.2
       maxTokens: 8192
 
-  - name: Chat - RTX 4070 Gemma 4 26B-A4B (MoE · 32K)
+  - name: Code - Blackwell 4K Qwen 3 30B-A3B (MoE)
     provider: openai
-    model: rtx4070/gemma-4-26B-A4B-it
-    apiBase: https://aperture.turtle-squeaker.ts.net/v1
-    capabilities:
-      - tool_use
-      - image_input
-    roles:
-      - chat
-      - edit
-      - apply
-    defaultCompletionOptions:
-      contextLength: 32768
-      temperature: 0.2
-      maxTokens: 4096
-
-  - name: Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 64K)
-    provider: openai
-    model: blackwell4000/nvidia/Qwen3-8B-NVFP4
+    model: blackwell4000/Qwen3-30B-A3B
     apiBase: https://aperture.turtle-squeaker.ts.net/v1
     capabilities:
       - tool_use
@@ -69,9 +53,25 @@ models:
       temperature: 0.2
       maxTokens: 8192
 
-  - name: Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 24K Demo)
+  - name: Chat - RTX 4070 Gemma 4 26B-A4B (MoE)
     provider: openai
-    model: blackwell4000/nvidia/Qwen3-8B-NVFP4-24k
+    model: rtx4070/gemma-4-26B-A4B-it
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.2
+      maxTokens: 8192
+
+  - name: Code - RTX 4070 Qwen 3 30B-A3B (MoE)
+    provider: openai
+    model: rtx4070/Qwen3-30B-A3B
     apiBase: https://aperture.turtle-squeaker.ts.net/v1
     capabilities:
       - tool_use
@@ -80,13 +80,30 @@ models:
       - edit
       - apply
     defaultCompletionOptions:
-      contextLength: 24576
+      contextLength: 65536
       temperature: 0.2
-      maxTokens: 4096
+      maxTokens: 8192
 
-  - name: Code - RTX 4070 Qwen 3 8B (AWQ · 24K)
+  # ---- Dense VRAM-only models (100% in VRAM — max tok/s at 64K) ----
+  - name: Fast - Blackwell 4K Gemma 4 12B (VRAM)
     provider: openai
-    model: rtx4070/Qwen/Qwen3-8B-AWQ
+    model: blackwell4000/gemma-4-12B-it
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.2
+      maxTokens: 8192
+
+  - name: Fast - Blackwell 4K Qwen 3 8B (VRAM)
+    provider: openai
+    model: blackwell4000/Qwen3-8B
     apiBase: https://aperture.turtle-squeaker.ts.net/v1
     capabilities:
       - tool_use
@@ -95,11 +112,42 @@ models:
       - edit
       - apply
     defaultCompletionOptions:
-      contextLength: 24576
+      contextLength: 65536
       temperature: 0.2
-      maxTokens: 4096
+      maxTokens: 8192
 
-  # Optional FIM autocomplete via the dedicated `fim` service (compose.vllm.yml or compose.llamacpp.yml --profile fim, port 8002).
+  - name: Fast - RTX 4070 Qwen 3 8B (VRAM)
+    provider: openai
+    model: rtx4070/Qwen3-8B
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.2
+      maxTokens: 8192
+
+  - name: Fast - RTX 4070 Gemma 4 E4B (VRAM)
+    provider: openai
+    model: rtx4070/gemma-4-E4B-it
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.2
+      maxTokens: 8192
+
+  # Optional FIM autocomplete via the dedicated `fim` service (compose.llamacpp.yml --profile fim, port 8002).
   - name: Autocomplete - Blackwell 4K Qwen 2.5 Coder 1.5B
     provider: openai
     model: Qwen/Qwen2.5-Coder-1.5B

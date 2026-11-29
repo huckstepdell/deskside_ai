@@ -13,6 +13,24 @@
       "traits": "MoE 30B · 3B active · GGUF · reasoning · tools",
       "size_gb": 18
     },
+    "gemma-4-12B-it": {
+      "label": "Gemma 4 · 12B",
+      "blurb": "Dense 12B multimodal model — 100% in 16 GB VRAM for fast inference",
+      "traits": "dense 12B · vision · reasoning · tools",
+      "size_gb": 8
+    },
+    "Qwen3-8B": {
+      "label": "Qwen 3 · 8B",
+      "blurb": "Dense 8B reasoning & coding model — 100% in VRAM for max tok/s",
+      "traits": "dense 8B · reasoning · tools",
+      "size_gb": 5.2
+    },
+    "gemma-4-E4B-it": {
+      "label": "Gemma 4 · E4B",
+      "blurb": "Compact 4B-class multimodal model — 100% in 12 GB VRAM for instant replies",
+      "traits": "compact E4B · vision · reasoning",
+      "size_gb": 3.5
+    },
     "nvidia/Muse-Glimmer-30B-NVFP4": {
       "label": "Muse Glimmer · 30B (NVFP4)",
       "blurb": "Multimodal reasoning model in native Blackwell NVFP4 for autonomous agents and tool calling",

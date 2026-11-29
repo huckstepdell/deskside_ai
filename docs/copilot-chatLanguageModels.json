@@ -17,7 +17,7 @@
       },
       {
         "id": "blackwell4000/gemma-4-26B-A4B-it",
-        "name": "Chat - Blackwell 4K Gemma 4 26B-A4B (MoE · 64K)",
+        "name": "Chat - Blackwell 4K Gemma 4 26B-A4B (MoE)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
         "toolCalling": true,
         "vision": true,
@@ -26,18 +26,8 @@
         "modelOptions": { "temperature": 0.2 }
       },
       {
-        "id": "rtx4070/gemma-4-26B-A4B-it",
-        "name": "Chat - RTX 4070 Gemma 4 26B-A4B (MoE · 32K)",
-        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
-        "toolCalling": true,
-        "vision": true,
-        "maxInputTokens": 28672,
-        "maxOutputTokens": 4096,
-        "modelOptions": { "temperature": 0.2 }
-      },
-      {
-        "id": "blackwell4000/nvidia/Qwen3-8B-NVFP4",
-        "name": "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 64K)",
+        "id": "blackwell4000/Qwen3-30B-A3B",
+        "name": "Code - Blackwell 4K Qwen 3 30B-A3B (MoE)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
         "toolCalling": true,
         "vision": false,
@@ -46,23 +36,63 @@
         "modelOptions": { "temperature": 0.2 }
       },
       {
-        "id": "blackwell4000/nvidia/Qwen3-8B-NVFP4-24k",
-        "name": "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 24K Demo)",
+        "id": "rtx4070/gemma-4-26B-A4B-it",
+        "name": "Chat - RTX 4070 Gemma 4 26B-A4B (MoE)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
         "toolCalling": true,
-        "vision": false,
-        "maxInputTokens": 20480,
-        "maxOutputTokens": 4096,
+        "vision": true,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
         "modelOptions": { "temperature": 0.2 }
       },
       {
-        "id": "rtx4070/Qwen/Qwen3-8B-AWQ",
-        "name": "Code - RTX 4070 Qwen 3 8B (AWQ · 24K)",
+        "id": "rtx4070/Qwen3-30B-A3B",
+        "name": "Code - RTX 4070 Qwen 3 30B-A3B (MoE)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
         "toolCalling": true,
         "vision": false,
-        "maxInputTokens": 20480,
-        "maxOutputTokens": 4096,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "blackwell4000/gemma-4-12B-it",
+        "name": "Fast - Blackwell 4K Gemma 4 12B (VRAM)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "blackwell4000/Qwen3-8B",
+        "name": "Fast - Blackwell 4K Qwen 3 8B (VRAM)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": false,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "rtx4070/Qwen3-8B",
+        "name": "Fast - RTX 4070 Qwen 3 8B (VRAM)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": false,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "rtx4070/gemma-4-E4B-it",
+        "name": "Fast - RTX 4070 Gemma 4 E4B (VRAM)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 57344,
+        "maxOutputTokens": 8192,
         "modelOptions": { "temperature": 0.2 }
       },
       {
