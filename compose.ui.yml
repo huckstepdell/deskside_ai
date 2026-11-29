@@ -11,6 +11,7 @@ services:
         INSTALL_IMAGEGEN: ${INSTALL_IMAGEGEN:-0}
         INSTALL_RUNBOOKS: ${INSTALL_RUNBOOKS:-0}
     image: ai-demo-ui:latest
+    pull_policy: build
     restart: unless-stopped
     environment:
       DEMO_MODE: ui

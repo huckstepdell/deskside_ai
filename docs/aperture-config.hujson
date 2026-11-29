@@ -23,6 +23,19 @@
 			"apikey":    "",
 			"auth_mode": "none",
 		},
+		"ultra7-npu": {
+			"baseurl": "http://pro-max-plus:8001",
+			"models": [
+				"FluidInference/qwen3-4b-int4-ov-npu",
+			],
+			"authorization": "bearer",
+			"compatibility": {
+				"openai_chat": true,
+			},
+			"name":      "Ultra 7 265HX (NPU)",
+			"apikey":    "",
+			"auth_mode": "none",
+		},
 		"rtx4070": {
 			"baseurl": "http://aipc:8000",
 			"models": [
@@ -92,6 +105,13 @@
 			"max_output_tokens":     8192,
 		},
 		{
+			"model":                 "rtx4070/Qwen/Qwen3-8B-AWQ",
+			"display_name":          "Code - RTX 4070 Qwen 3 8B (AWQ · 24K)",
+			"priority":              98,
+			"context_window_tokens": 24576,
+			"max_output_tokens":     4096,
+		},
+		{
 			"model":                 "blackwell4000/nvidia/Qwen3-8B-NVFP4-24k",
 			"display_name":          "Chat - Blackwell 4K Qwen 3 8B (NVFP4 · 24K Demo)",
 			"priority":              97,
@@ -99,10 +119,10 @@
 			"max_output_tokens":     4096,
 		},
 		{
-			"model":                 "rtx4070/Qwen/Qwen3-8B-AWQ",
-			"display_name":          "Code - RTX 4070 Qwen 3 8B (AWQ · 24K)",
-			"priority":              98,
-			"context_window_tokens": 24576,
+			"model":                 "ultra7-npu/FluidInference/qwen3-4b-int4-ov-npu",
+			"display_name":          "NPU - Ultra 7 265HX Qwen 3 4B (INT4)",
+			"priority":              95,
+			"context_window_tokens": 32768,
 			"max_output_tokens":     4096,
 		},
 	],

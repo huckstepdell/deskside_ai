@@ -40,8 +40,9 @@ import httpx
 
 from . import tokens
 from .agentworks import ThinkFilter, _sse
-from .chat import (VLLM, VLLMError, _loaded_models, build_chat_payload,
-                   ensure_room, iter_vllm_chat, mem_available_gb)
+from .chat import (VLLM, VLLMError, _loaded_models, api_url,
+                   build_chat_payload, ensure_room, iter_vllm_chat,
+                   mem_available_gb)
 
 # The audited pairing. Not presenter-choosable: the audition only validated
 # these two models against these four tasks, and a different pair has a
@@ -731,7 +732,7 @@ async def info() -> dict:
               "big": {"name": BIG_MODEL, "role": "The big one"}}
     try:
         async with httpx.AsyncClient(timeout=10) as client:
-            tags = await client.get(f"{VLLM}/v1/models")
+            tags = await client.get(api_url(VLLM, "models"))
             tags.raise_for_status()
             served = {m["id"] for m in tags.json().get("data", [])}
             resident = {m["name"] for m in await _loaded_models(client)}
@@ -770,7 +771,7 @@ async def _load(client: httpx.AsyncClient, model: str, size_gb: float = 0.0):
 
 async def _model_sizes(client: httpx.AsyncClient) -> dict:
     try:
-        r = await client.get(f"{VLLM}/v1/models", timeout=10)
+        r = await client.get(api_url(VLLM, "models"), timeout=10)
         r.raise_for_status()
         return {m["id"]: 0.0 for m in r.json().get("data", [])}
     except (httpx.HTTPError, ValueError, KeyError):

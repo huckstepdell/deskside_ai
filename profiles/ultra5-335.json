@@ -1,15 +1,17 @@
 {
-  "_comment": "Intel Core Ultra 5 335 (32GB LPDDR5x-7467, ~18GB NPU): Foundry Local serving an NPU-accelerated model.",
+  "_comment": "Intel Core Ultra 5 335 (32GB LPDDR5x-7467, ~18GB NPU): OpenVINO GenAI serving Qwen3 4B INT4 on NPU.",
   "roles": {
-    "workhorse": "phi-4-mini",
-    "vision": "phi-4-mini",
-    "fast": "phi-4-mini",
-    "reasoner": "phi-4-mini-reasoning",
-    "chat_default": "phi-4-mini",
+    "workhorse": "FluidInference/qwen3-4b-int4-ov-npu",
+    "vision": "FluidInference/qwen3-4b-int4-ov-npu",
+    "fast": "FluidInference/qwen3-4b-int4-ov-npu",
+    "reasoner": "FluidInference/qwen3-4b-int4-ov-npu",
+    "chat_default": "FluidInference/qwen3-4b-int4-ov-npu",
     "embed": "BAAI/bge-small-en-v1.5"
   },
   "env": {
-    "FOUNDRY_MODEL": "phi-4-mini",
-    "FOUNDRY_PORT": "8000"
+    "OV_MODEL": "FluidInference/qwen3-4b-int4-ov-npu",
+    "OV_PORT": "8000",
+    "OV_MAX_PROMPT_LEN": "28672",
+    "OV_MAX_NEW_TOKENS": "4096"
   }
 }

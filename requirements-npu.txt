@@ -1,0 +1,6 @@
+openvino>=2025.0
+openvino-tokenizers>=2025.0
+openvino-genai>=2025.0
+huggingface-hub>=0.28.0
+fastapi==0.115.12
+uvicorn[standard]==0.34.2

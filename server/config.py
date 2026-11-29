@@ -74,5 +74,18 @@ for key, h in _local.get("hosts", {}).items():
 
 def role(name: str) -> str:
     """The configured model for a role (may or may not be installed —
-    callers that need certainty should check against Ollama's tag list)."""
+    callers that need certainty should check against the served model list)."""
     return ROLES.get(name, "")
+
+
+def api_url(base: str, endpoint: str) -> str:
+    """Join an OpenAI-compatible base URL with an endpoint ('models', 'chat/completions', 'embeddings').
+
+    Preserves an explicit /v1 or /v3 suffix (e.g. OpenVINO Model Server's /v3),
+    defaulting bare host:port URLs to /v1.
+    """
+    b = base.rstrip("/")
+    ep = endpoint.lstrip("/")
+    if b.endswith(("/v1", "/v3")):
+        return f"{b}/{ep}"
+    return f"{b}/v1/{ep}"

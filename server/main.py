@@ -130,7 +130,7 @@ async def memory_view():
     vram_now = telemetry.vram_gb()
     try:
         async with httpx.AsyncClient() as client:
-            r = await client.get(f"{chat.VLLM}/v1/models", timeout=5)
+            r = await client.get(chat.api_url(chat.VLLM, "models"), timeout=5)
             r.raise_for_status()
             for m in r.json().get("data", []):
                 mid = m["id"]
@@ -175,7 +175,7 @@ async def preflight():
     checks = {"vllm": False, "ollama": False, "chat_models": [], "vision_model": False, "embed_model": False}
     try:
         async with httpx.AsyncClient() as client:
-            r = await client.get(f"{chat.VLLM}/v1/models", timeout=5)
+            r = await client.get(chat.api_url(chat.VLLM, "models"), timeout=5)
             r.raise_for_status()
             installed = [m["id"] for m in r.json().get("data", [])]
             checks["vllm"] = True
@@ -185,7 +185,7 @@ async def preflight():
             checks["embed_model"] = chat.EMBED_MODEL in installed
             if not checks["embed_model"] and chat.EMBED_URL != chat.VLLM:
                 try:
-                    er = await client.get(f"{chat.EMBED_URL}/v1/models", timeout=3)
+                    er = await client.get(chat.api_url(chat.EMBED_URL, "models"), timeout=3)
                     if er.status_code == 200:
                         embed_ids = [m["id"] for m in er.json().get("data", [])]
                         checks["embed_model"] = any(chat.EMBED_MODEL == m for m in embed_ids) or bool(embed_ids)
@@ -222,7 +222,7 @@ async def hosts():
             entry = {"key": key, "label": cfg["label"], "local": cfg["local"],
                      "online": False, "models": []}
             try:
-                r = await client.get(f"{cfg['url']}/v1/models", timeout=4)
+                r = await client.get(chat.api_url(cfg["url"], "models"), timeout=4)
                 r.raise_for_status()
                 entry["online"] = True
                 for m in sorted(r.json().get("data", []), key=lambda x: x["id"]):
@@ -320,7 +320,7 @@ async def models_status():
     """Every dock-controllable model with whether it's resident right now."""
     try:
         async with httpx.AsyncClient() as client:
-            r = await client.get(f"{chat.VLLM}/v1/models", timeout=10)
+            r = await client.get(chat.api_url(chat.VLLM, "models"), timeout=10)
             r.raise_for_status()
             served = {m["id"]: m for m in r.json().get("data", [])}
     except httpx.HTTPError as e:
@@ -390,7 +390,7 @@ async def model_load(req: ModelAction):
     if req.name != "sdxl":
         try:
             async with httpx.AsyncClient() as client:
-                r = await client.get(f"{chat.VLLM}/v1/models", timeout=10)
+                r = await client.get(chat.api_url(chat.VLLM, "models"), timeout=10)
                 r.raise_for_status()
         except httpx.HTTPError as e:
             raise HTTPException(502, f"vLLM unreachable: {e}")

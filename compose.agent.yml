@@ -1,0 +1,19 @@
+# Universal standalone metrics agent (port 9101).
+# Runs on any node — NVIDIA GPU (vLLM), Intel NPU (Foundry Local), or CPU-only —
+# without pulling the multi-GB vLLM image.
+#   DEVICE_NAME="Ultra 5 335" docker compose -f compose.agent.yml up -d --build
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    image: ai-demo-agent:latest
+    pull_policy: build
+    restart: unless-stopped
+    environment:
+      DEVICE_NAME: ${DEVICE_NAME:-}
+      # Expose NVIDIA GPU metrics via NVML when running on an NVIDIA host
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-utility}
+    ports:
+      - "${BIND_IP:-0.0.0.0}:9101:9101"

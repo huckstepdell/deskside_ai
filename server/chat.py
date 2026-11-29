@@ -11,7 +11,7 @@ import httpx
 
 from . import telemetry, tokens
 from .config import CATALOG as MODEL_CATALOG
-from .config import EMBED_URL, HOSTS, LOCAL_VLLM as VLLM, role
+from .config import EMBED_URL, HOSTS, LOCAL_VLLM as VLLM, api_url, role
 
 # Compatibility alias for modules that still import OLLAMA
 OLLAMA = VLLM
@@ -41,7 +41,7 @@ def _unwrap_error(body: str) -> str:
 async def list_models() -> list[dict]:
     """Models currently served by vLLM, decorated with demo-friendly labels."""
     async with httpx.AsyncClient() as client:
-        r = await client.get(f"{VLLM}/v1/models", timeout=10)
+        r = await client.get(api_url(VLLM, "models"), timeout=10)
         r.raise_for_status()
     served = {m["id"]: m for m in r.json().get("data", [])}
     out = []
@@ -88,7 +88,7 @@ def mem_available_gb() -> float:
 
 
 async def _loaded_models(client: httpx.AsyncClient, url: str = VLLM) -> list[dict]:
-    r = await client.get(f"{url}/v1/models", timeout=10)
+    r = await client.get(api_url(url, "models"), timeout=10)
     r.raise_for_status()
     return [
         {"name": m["id"], "context_length": m.get("max_model_len")}
@@ -107,7 +107,7 @@ def ctx_label(n: int | None) -> str:
 
 async def model_info(client: httpx.AsyncClient, model: str, url: str = VLLM) -> dict:
     """Compact spec for `model` read from vLLM's /v1/models."""
-    r = await client.get(f"{url}/v1/models", timeout=10)
+    r = await client.get(api_url(url, "models"), timeout=10)
     r.raise_for_status()
     entry = next((m for m in r.json().get("data", []) if m["id"] == model), {})
     return {
@@ -224,7 +224,7 @@ async def iter_vllm_chat(client: httpx.AsyncClient, url: str, payload: dict):
 
     Raises VLLMError on non-200 HTTP responses.
     """
-    async with client.stream("POST", f"{url}/v1/chat/completions", json=payload) as resp:
+    async with client.stream("POST", api_url(url, "chat/completions"), json=payload) as resp:
         if resp.status_code != 200:
             body = (await resp.aread()).decode(errors="replace")[:300]
             raise VLLMError(_unwrap_error(body))

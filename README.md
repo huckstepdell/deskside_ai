@@ -26,6 +26,8 @@ each compute machine — it sets the model roles and vLLM engine settings:
 | GB10 (arm64) | `gb10` (default) |
 | Debian + 12GB RTX 4070 | `rtx4070` |
 | Windows + 16GB Blackwell 4000 | `blackwell4000` |
+| Windows + Intel Core Ultra 7 265HX (NPU) | `ultra7-265hx` |
+| Windows + Intel Core Ultra 5 335 (NPU) | `ultra5-335` |
 
 Requirements: Docker plus the NVIDIA Container Toolkit (Linux), or Docker Desktop with WSL2 GPU
 support (Windows). On the GB10, `scripts/deploy-compute.sh <profile>` and `scripts/deploy-ui.sh` build and restart the stacks without Dockhand.
@@ -64,6 +66,18 @@ VLLM_URL=http://pro-max-plus:8000 TELEMETRY_URL=http://pro-max-plus:9101 docker 
 - Extra nodes go in the `DEMO_HOSTS` variable (JSON) with `url` plus optional `telemetry_url`, for
   side-by-side comparison; wattage then comes from each node's agent instead of ssh.
 
+### OpenVINO GenAI (Windows Intel NPU nodes)
+
+Runs natively on Windows via `openvino-genai` (`0.0.0.0:8000`) to target the Intel NPU directly, paired with `compose.agent.yml` for the metrics agent (`:9101`):
+
+```powershell
+# 1. Start the OpenVINO GenAI OpenAI-compatible NPU server on Windows
+.\scripts\Start-NpuNode.ps1 -Profile ultra5-335   # or ultra7-265hx
+
+# 2. Start the universal metrics agent on :9101
+$env:DEVICE_NAME="Ultra 5 335"; docker compose -f compose.agent.yml up -d --build
+```
+
 ### VS Code Copilot models
 
 The [Copilot Custom Endpoint configuration](docs/copilot-chatLanguageModels.json) connects
@@ -77,9 +91,9 @@ The [Aperture gateway configuration](docs/aperture-config.hujson),
 [Continue configuration](docs/continue-config.yaml), and
 [OAI Copilot configuration](docs/oaicopilot-config.json) are separate templates; apply
 them in their respective applications after updating the node profiles. The Blackwell
-and RTX 4070 chat entries use the profiles' 16K and 8K Ollama contexts. Copilot's
+and RTX 4070 chat entries use the profiles' 64K and 24K vLLM contexts. Copilot's
 `maxInputTokens` reserves space for `maxOutputTokens` within those limits. Continue's
-autocomplete entries use the separate FIM service on port 11436.
+autocomplete entries use the optional `fim` service on port 8002.
 
 ## The pages
 

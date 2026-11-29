@@ -1,4 +1,5 @@
 .venv/
+.venv-npu/
 __pycache__/
 *.pyc
 data/

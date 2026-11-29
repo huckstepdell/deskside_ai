@@ -44,6 +44,16 @@
         "maxInputTokens": 20480,
         "maxOutputTokens": 4096,
         "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "ultra7-npu/FluidInference/qwen3-4b-int4-ov-npu",
+        "name": "NPU - Ultra 7 265HX Qwen 3 4B (INT4)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": false,
+        "vision": false,
+        "maxInputTokens": 28672,
+        "maxOutputTokens": 4096,
+        "modelOptions": { "temperature": 0.2 }
       }
     ]
   }

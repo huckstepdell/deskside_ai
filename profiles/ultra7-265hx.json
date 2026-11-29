@@ -1,15 +1,17 @@
 {
-  "_comment": "Intel Core Ultra 7 265HX (128GB DDR5-6400, 18 TOPS NPU): Foundry Local serving a lightweight NPU/sidecar model.",
+  "_comment": "Intel Core Ultra 7 265HX (128GB DDR5-6400, 18 TOPS NPU): OVMS serving Qwen3 4B INT4 on NPU (matches Ultra 5 335 for NPU comparison).",
   "roles": {
-    "workhorse": "qwen2.5-1.5b",
-    "vision": "qwen2.5-1.5b",
-    "fast": "qwen2.5-1.5b",
-    "reasoner": "qwen2.5-1.5b",
-    "chat_default": "qwen2.5-1.5b",
+    "workhorse": "FluidInference/qwen3-4b-int4-ov-npu",
+    "vision": "FluidInference/qwen3-4b-int4-ov-npu",
+    "fast": "FluidInference/qwen3-4b-int4-ov-npu",
+    "reasoner": "FluidInference/qwen3-4b-int4-ov-npu",
+    "chat_default": "FluidInference/qwen3-4b-int4-ov-npu",
     "embed": "BAAI/bge-small-en-v1.5"
   },
   "env": {
-    "FOUNDRY_MODEL": "qwen2.5-1.5b",
-    "FOUNDRY_PORT": "8000"
+    "OV_MODEL": "FluidInference/qwen3-4b-int4-ov-npu",
+    "OV_PORT": "8001",
+    "OV_MAX_PROMPT_LEN": "28672",
+    "OV_MAX_NEW_TOKENS": "4096"
   }
 }

@@ -14,7 +14,7 @@ import numpy as np
 from pypdf import PdfReader
 
 from . import tokens
-from .chat import EMBED_MODEL, EMBED_URL
+from .chat import EMBED_MODEL, EMBED_URL, api_url
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
 
@@ -40,7 +40,7 @@ def _chunk(text: str) -> list[str]:
 
 async def _embed(texts: list[str]) -> np.ndarray:
     async with httpx.AsyncClient(timeout=300) as client:
-        r = await client.post(f"{EMBED_URL}/v1/embeddings", json={"model": EMBED_MODEL, "input": texts})
+        r = await client.post(api_url(EMBED_URL, "embeddings"), json={"model": EMBED_MODEL, "input": texts})
         r.raise_for_status()
     body = r.json()
     tokens.record(embed_tokens=body.get("usage", {}).get("prompt_tokens", 0))
