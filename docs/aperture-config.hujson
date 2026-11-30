@@ -18,12 +18,21 @@
 			"auth_mode":  "none",
 			"cost_basis": "google",
 			"model_cost_map": [
-				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
-				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{
+					"match":      "*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
+				{
+					"match":      "*/*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
 			],
 			"discovery": {
 				"mode": "all",
 			},
+			"preference":    2,
 			"authorization": "bearer",
 		},
 		"ultra7-npu": {
@@ -52,12 +61,21 @@
 			"auth_mode":  "none",
 			"cost_basis": "google",
 			"model_cost_map": [
-				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
-				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{
+					"match":      "*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
+				{
+					"match":      "*/*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
 			],
 			"discovery": {
 				"mode": "all",
 			},
+			"preference":    3,
 			"authorization": "bearer",
 		},
 		"gb10": {
@@ -69,12 +87,21 @@
 			"auth_mode":  "none",
 			"cost_basis": "google",
 			"model_cost_map": [
-				{"match": "*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
-				{"match": "*/*", "as": "gemini-2.5-flash-lite", "adjustment": 5e-324},
+				{
+					"match":      "*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
+				{
+					"match":      "*/*",
+					"as":         "gemini-2.5-flash-lite",
+					"adjustment": 5e-324,
+				},
 			],
 			"discovery": {
 				"mode": "all",
 			},
+			"preference":    1,
 			"authorization": "bearer",
 		},
 		"gemini": {
@@ -93,12 +120,13 @@
 				"gemma-4-26b-a4b-it",
 				"gemma-4-31b-it",
 			],
-			"authorization": "x-goog-api-key",
 			"compatibility": {
 				"gemini_generate_content": true,
 			},
-			"name":   "Google AI Studio",
-			"apikey": "keyid:p:gemini:AQ.A..anGg",
+			"name":          "Google AI Studio",
+			"disabled":      true,
+			"apikey":        "keyid:p:gemini:AQ.A..anGg",
+			"authorization": "x-goog-api-key",
 		},
 	},
 
