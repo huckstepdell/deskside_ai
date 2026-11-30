@@ -1,11 +1,11 @@
 {
-  "_comment": "GB10: 128GB unified memory. vLLM serving Muse Glimmer 30B NVFP4 (native Blackwell FP4 Tensor Cores) at 64K context with ~70GB left free for OS/SDXL.",
+  "_comment": "GB10: 128GB unified memory. llama.cpp Multi-Model Router (compose.llamacpp.yml + env/gb10-llamacpp.env, server-cuda13) serving Gemma 4 31B, Gemma 4 26B-A4B, and Qwen3-30B-A3B at Q8_0 100% on GPU (64K context). Optional vLLM fallback config kept under env.",
   "roles": {
-    "workhorse": "nvidia/Muse-Glimmer-30B-NVFP4",
-    "vision": "nvidia/Muse-Glimmer-30B-NVFP4",
-    "fast": "nvidia/Muse-Glimmer-30B-NVFP4",
-    "reasoner": "nvidia/Muse-Glimmer-30B-NVFP4",
-    "chat_default": "nvidia/Muse-Glimmer-30B-NVFP4",
+    "workhorse": "gemma-4-26B-A4B-it",
+    "vision": "gemma-4-31B-it",
+    "fast": "gemma-4-26B-A4B-it",
+    "reasoner": "gemma-4-31B-it",
+    "chat_default": "gemma-4-26B-A4B-it",
     "embed": "BAAI/bge-small-en-v1.5"
   },
   "env": {

@@ -6,13 +6,43 @@
     "apiType": "chat-completions",
     "models": [
       {
-        "id": "gb10/nvidia/Muse-Glimmer-30B-NVFP4",
-        "name": "Chat - GB10 Muse Glimmer 30B (NVFP4)",
+        "id": "gb10/Muse-Glimmer-30B",
+        "name": "Chat - GB10 Muse Glimmer 30B (Dense · 128K)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "gb10/gemma-4-31B-it",
+        "name": "Chat - GB10 Gemma 4 31B (Dense · 128K)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "gb10/gemma-4-26B-A4B-it",
+        "name": "Chat - GB10 Gemma 4 26B-A4B (MoE · 64K)",
         "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
         "toolCalling": true,
         "vision": true,
         "maxInputTokens": 57344,
         "maxOutputTokens": 8192,
+        "modelOptions": { "temperature": 0.2 }
+      },
+      {
+        "id": "gb10/Qwen3-30B-A3B",
+        "name": "Code - GB10 Qwen 3 30B-A3B (MoE · 128K)",
+        "url": "https://aperture.turtle-squeaker.ts.net/v1/chat/completions",
+        "toolCalling": true,
+        "vision": false,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384,
         "modelOptions": { "temperature": 0.2 }
       },
       {

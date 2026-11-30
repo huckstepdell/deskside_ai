@@ -14,16 +14,51 @@
   "commitModel": "rtx4070/Qwen3-8B::rtx4070-qwen3-8b",
   "models": [
     {
-      "id": "gb10/nvidia/Muse-Glimmer-30B-NVFP4",
+      "id": "gb10/Muse-Glimmer-30B",
       "owned_by": "Aperture",
-      "displayName": "Chat - GB10 Muse Glimmer 30B (NVFP4)",
-      "configId": "gb10-muse-glimmer-30b-nvfp4",
+      "displayName": "Chat - GB10 Muse Glimmer 30B (Dense · 128K)",
+      "configId": "gb10-muse-glimmer-30b",
+      "baseUrl": "https://aperture.turtle-squeaker.ts.net/v1",
+      "vision": true,
+      "context_length": 131072,
+      "apiMode": "openai",
+      "temperature": 0.2,
+      "max_completion_tokens": 16384
+    },
+    {
+      "id": "gb10/gemma-4-31B-it",
+      "owned_by": "Aperture",
+      "displayName": "Chat - GB10 Gemma 4 31B (Dense · 128K)",
+      "configId": "gb10-gemma4-31b",
+      "baseUrl": "https://aperture.turtle-squeaker.ts.net/v1",
+      "vision": true,
+      "context_length": 131072,
+      "apiMode": "openai",
+      "temperature": 0.2,
+      "max_completion_tokens": 16384
+    },
+    {
+      "id": "gb10/gemma-4-26B-A4B-it",
+      "owned_by": "Aperture",
+      "displayName": "Chat - GB10 Gemma 4 26B-A4B (MoE · 64K)",
+      "configId": "gb10-gemma4-26b-a4b",
       "baseUrl": "https://aperture.turtle-squeaker.ts.net/v1",
       "vision": true,
       "context_length": 65536,
       "apiMode": "openai",
       "temperature": 0.2,
       "max_completion_tokens": 8192
+    },
+    {
+      "id": "gb10/Qwen3-30B-A3B",
+      "owned_by": "Aperture",
+      "displayName": "Code - GB10 Qwen 3 30B-A3B (MoE · 128K)",
+      "configId": "gb10-qwen3-30b-a3b",
+      "baseUrl": "https://aperture.turtle-squeaker.ts.net/v1",
+      "context_length": 131072,
+      "apiMode": "openai",
+      "temperature": 0.2,
+      "max_completion_tokens": 16384
     },
     {
       "id": "blackwell4000/gemma-4-26B-A4B-it",

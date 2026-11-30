@@ -1,11 +1,11 @@
-# Compute node (llama.cpp Multi-Model Router): OpenAI-compatible server on port 8000 (linux/amd64 CUDA).
-# Loads models on demand from profiles/llamacpp-<LLAMA_PRESET>.ini with automatic LRU eviction
-# (--models-max 1), mixing MoE (--cpu-moe) and fast VRAM-only models on the same endpoint.
+# Compute node (llama.cpp Multi-Model Router): OpenAI-compatible server on port 8000 (amd64 & arm64 CUDA).
+# Loads models on demand from profiles/llamacpp-<LLAMA_PRESET>.ini with automatic LRU eviction,
+# supporting both 128GB unified-memory GB10 (server-cuda13) and discrete GPUs (--cpu-moe / --n-cpu-moe).
 # Run compose.agent.yml alongside it for telemetry (:9101).
 #   docker compose -f compose.llamacpp.yml --env-file env/blackwell4000-llamacpp.env up -d
 services:
   llamacpp:
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    image: ghcr.io/ggml-org/llama.cpp:${LLAMA_IMAGE_TAG:-server-cuda}
     restart: unless-stopped
     environment:
       HF_TOKEN: ${HF_TOKEN:-}
@@ -62,7 +62,7 @@ services:
   # Optional dedicated FIM/autocomplete server on port 8002 (--profile fim).
   fim:
     profiles: ["fim"]
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    image: ghcr.io/ggml-org/llama.cpp:${LLAMA_IMAGE_TAG:-server-cuda}
     restart: unless-stopped
     environment:
       HF_TOKEN: ${HF_TOKEN:-}

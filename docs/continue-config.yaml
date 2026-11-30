@@ -2,12 +2,44 @@ name: Dell Main Models
 version: 0.0.2
 schema: v1
 
-# All GPU models across GB10, Blackwell 4000, and RTX 4070 are standardized at 64K context (65536).
+# GB10 runs at 128K context (131072, f16 KV); Blackwell 4000 & RTX 4070 standardized at 64K (65536).
 models:
-  # Default chat models via Aperture. The first entry is Continue's default.
-  - name: Chat - GB10 Muse Glimmer 30B (NVFP4)
+  # ---- GB10 (128GB unified memory — Q8_0 100% on GPU, 128K f16 KV) ----
+  - name: Chat - GB10 Muse Glimmer 30B (Dense · 128K)
     provider: openai
-    model: gb10/nvidia/Muse-Glimmer-30B-NVFP4
+    model: gb10/Muse-Glimmer-30B
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 131072
+      temperature: 0.2
+      maxTokens: 16384
+
+  - name: Chat - GB10 Gemma 4 31B (Dense · 128K)
+    provider: openai
+    model: gb10/gemma-4-31B-it
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+      - image_input
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 131072
+      temperature: 0.2
+      maxTokens: 16384
+
+  - name: Chat - GB10 Gemma 4 26B-A4B (MoE · 64K)
+    provider: openai
+    model: gb10/gemma-4-26B-A4B-it
     apiBase: https://aperture.turtle-squeaker.ts.net/v1
     capabilities:
       - tool_use
@@ -20,6 +52,21 @@ models:
       contextLength: 65536
       temperature: 0.2
       maxTokens: 8192
+
+  - name: Code - GB10 Qwen 3 30B-A3B (MoE · 128K)
+    provider: openai
+    model: gb10/Qwen3-30B-A3B
+    apiBase: https://aperture.turtle-squeaker.ts.net/v1
+    capabilities:
+      - tool_use
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 131072
+      temperature: 0.2
+      maxTokens: 16384
 
   # ---- MoE models (attention + KV in VRAM, experts in RAM) ----
   - name: Chat - Blackwell 4K Gemma 4 26B-A4B (MoE)
