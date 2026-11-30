@@ -21,6 +21,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
+        unset LLAMA_ARG_HOST LLAMA_ARG_PORT
         if [ -n "$$LLAMA_HF_REPO" ]; then
           exec /app/llama-server \
             --host 0.0.0.0 \
